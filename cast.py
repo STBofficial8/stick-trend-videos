@@ -233,6 +233,12 @@ def milo(c, x, gy, s=1.0, f=1, pose=None, face=None, lift=0.0):
         src(c, "#3A1A12")
         c.set_line_width(5 * s)
         c.stroke()
+    elif m == "smile":
+        c.move_to(mx - 13 * s, my - 3 * s)
+        c.curve_to(mx - 4 * s, my + 7 * s, mx + 4 * s, my + 7 * s, mx + 13 * s, my - 3 * s)
+        src(c, "#3A1A12")
+        c.set_line_width(5 * s)
+        c.stroke()
     elif m == "grit":
         rr(c, mx - 14 * s, my - 5 * s, 28 * s, 12 * s, 4 * s)
         src(c, "#FFFFFF")
@@ -380,6 +386,15 @@ def static_bot(c, x, gy, s=1.0, f=1, eyes="normal", look=(0, 0), crackle=0.0, t=
             e = c.text_extents(text)
             c.move_to(-e[4] / 2, sy + sh / 2 + 5 * s)
             c.show_text(text)
+        elif eyes == "happy":                     # a smile on the screen: ^ ^ and a small curve
+            c.set_line_width(5 * s)
+            for dx in (-17, 17):
+                c.new_sub_path()
+                c.arc(ex + dx * s, ey + 1 * s, 8 * s, math.pi * 1.1, math.pi * 1.9)
+            c.stroke()
+            c.new_sub_path()
+            c.arc(ex, ey + 6 * s, 12 * s, math.pi * 0.2, math.pi * 0.8)
+            c.stroke()
         else:
             for dx in (-17, 17):
                 if eyes == "blink":
@@ -416,8 +431,8 @@ def static_bot(c, x, gy, s=1.0, f=1, eyes="normal", look=(0, 0), crackle=0.0, t=
                 py += math.sin(a) * 12 * s + rng.uniform(-7, 7) * s
                 pts.append((px, py))
             stroke_line(c, pts, 3 * s, "#FFFFFF" if k == 0 else PAL["cyan"], crackle)
-    arm(P["ua_f"], P["fa_f"], True)
-    return dict(tip=(tx, ty), head=head, hip=hip)
+    hand = arm(P["ua_f"], P["fa_f"], True)
+    return dict(tip=(tx, ty), head=head, hip=hip, hand=hand)
 
 
 def lerp2(a, b, t):

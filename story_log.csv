@@ -1,5 +1,5 @@
 day,video,path,post_date,post_time_mt,status,title,metricool_id,tiktok_url,laptop,right_answer_next,clue_planted,milo_carries,static_update,halo_knows,notes
 1,single,single,2026-12-15,18:57,posted,Day 1: After the Robots Won,470461983,https://www.tiktok.com/@stb_official0/video/7719715062230945055,saved,B,dumpster lid propped open on a broken hinge,delivery backpack,0%,nothing yet,first post; cold open; new voices
 1,repost,single,2026-12-15,20:28,posted,Day 1: After the Robots Won,470527448,https://www.tiktok.com/@stb_official0/video/7719738532448701726,saved,B,dumpster lid propped open on a broken hinge,delivery backpack,0%,nothing yet,repost of Day 1 with a new caption hook to compare views; same file as the first post
-2,A,wrong,2026-12-18,10:30,planned,Day 2 · A: The dumpster,,,,,,,,,script approved in the Scripts tab; wrong ending
-2,B,right,2026-12-18,10:35,planned,Day 2 · B: The van,,,,A,tiny blue lights blinking under the loading dock door,delivery backpack; cereal box,0%,a customer was in aisle six,script approved in the Scripts tab
+2,A,wrong,2026-12-18,10:30,built,Day 2 · A: The dumpster,,,,,,,,,"script approved in the Scripts tab; wrong ending; built 2026-12-16 (81.7 s), media/ready/day02-a.mp4"
+2,B,right,2026-12-18,10:35,built,Day 2 · B: The van,,,,A,tiny blue lights blinking under the loading dock door,delivery backpack; cereal box,0%,a customer was in aisle six,"script approved in the Scripts tab; built 2026-12-16 (76.0 s), media/ready/day02-b.mp4"

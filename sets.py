@@ -514,3 +514,26 @@ def vote_card(c, t, opt_a="HIDE IN THE DUMPSTER", opt_b="RUN BACK TO THE VAN", d
     text_c(c, "THEN FIND YOUR ANSWER ON OUR PROFILE", 540, 1305, "Archivo Black", 34, "#8EA0B2",
            ease01((t - 1.5) / 0.4), track=2)
     static_bot(c, 900, 2190, s=1.1, f=-1, text="?", t=t, crackle=0.0)
+
+
+def cold_title(c, lt, label):
+    """Cold-open title over the episode's scariest frame: DAY N · A big, AFTER THE ROBOTS WON under it.
+    Fully readable from 0.5 s, which is the TikTok cover frame."""
+    g = cairo.LinearGradient(0, 0, 0, 900)
+    g.add_color_stop_rgba(0, 0, 0, 0, 0.78)
+    g.add_color_stop_rgba(1, 0, 0, 0, 0.0)
+    c.rectangle(0, 0, W, 900)
+    c.set_source(g)
+    c.fill()
+    size = 230
+    font(c, "Anton", size)
+    wdt = c.text_extents(label)[4]
+    if wdt > 940:
+        size *= 940 / wdt
+    s = 1.0 + 0.04 * (1 - min(1, lt / 0.5))
+    c.save()
+    c.translate(540, 400)
+    c.scale(s, s)
+    text_c(c, label, 0, 0, "Anton", size, "#FFFFFF", 1.0)
+    text_c(c, "AFTER THE ROBOTS WON", 0, 110, "Archivo Black", 50, PAL["cyan"], 1.0, track=4)
+    c.restore()

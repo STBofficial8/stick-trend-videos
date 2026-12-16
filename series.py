@@ -327,6 +327,35 @@ def sfx(kind):
         return out
     if kind == "whoosh":
         return 0.5 * glide(700, 220, 0.35, vib=0.03)
+    # added for Day 2 (all tonal)
+    if kind == "servo":                              # a shelf robot's quiet motor: two soft rising glides
+        return _cat(0.12 * glide(320, 520, 0.22), 0.06, 0.1 * glide(380, 600, 0.18))
+    if kind == "store_chime":                        # an automatic door's soft two-note ding
+        a = tone(784.0, 1.0, d=0.35) * 0.16
+        b = tone(659.3, 1.2, d=0.45) * 0.16
+        out = np.zeros(int(1.5 * SR))
+        out[:len(a)] += a
+        o = int(0.25 * SR)
+        out[o:o + len(b)] += b[:len(out) - o]
+        return out
+    if kind.startswith("alert"):                     # a drone's long alert tone; alert:F:D sets pitch and length
+        parts = kind.split(":")
+        f = float(parts[1]) if len(parts) > 1 else 740.0
+        d = float(parts[2]) if len(parts) > 2 else 2.6
+        n = int(d * SR)
+        t = np.arange(n) / SR
+        s = np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * 2 * f * t)
+        e = np.minimum(1, t / 0.25) * np.minimum(1, (d - t) / 0.6) * (0.85 + 0.15 * np.sin(2 * np.pi * 5 * t))
+        return 0.16 * s * e
+    if kind == "creak":                              # metal hinge: a slow wavering glide
+        return 0.22 * glide(260, 170, 0.7, vib=0.06)
+    if kind == "drip":                               # one soft plink
+        return 0.12 * glide(1900, 1100, 0.12, decay=0.05)
+    if kind == "low_hum":                            # the dome: one steady, even tone
+        n = int(4.0 * SR)
+        t = np.arange(n) / SR
+        e = np.minimum(1, t / 1.0) * np.minimum(1, (4.0 - t) / 1.0)
+        return 0.12 * (np.sin(2 * np.pi * 110 * t) + 0.5 * np.sin(2 * np.pi * 165 * t)) * e
     raise ValueError(kind)
 
 
@@ -360,6 +389,9 @@ def ambience(total, scenes):
             qa = int((sc["start"] + sc["dur"] - q) * SR)
             gain[qa:b] = 0.0
             beat[qa:b] = 0.0
+    end = min(n, int(total * SR))
+    if 0 < end < n:
+        gain[end:] = gain[end - 1]            # past the last frame, hold the last scene's level (keeps an ending silent)
     # smooth gain changes
     k = int(0.25 * SR)
     gain = np.convolve(gain, np.ones(k) / k, mode="same")
@@ -521,7 +553,8 @@ class Episode:
                 voice[a:a + len(v)] += v[:n - a]
             _CUES = sc["cue_t"]
             for lt, kind in (sc["sfx"](sc["dur"]) if sc.get("sfx") else []):
-                s = sfx(kind)
+                kind, _, g = kind.partition("@")              # "kind@0.4" plays a sound quieter (0.4x)
+                s = sfx(kind) * (float(g) if g else 1.0)
                 a = int((sc["start"] + lt) * SR)
                 e = min(n, a + len(s))
                 if a < n:

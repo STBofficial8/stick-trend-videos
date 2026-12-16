@@ -1,3 +1,5 @@
 # After the Robots Won
 
-Episode videos for the TikTok series. Each posted MP4 stays here so it can be downloaded later.
+Code for an animated TikTok series: flat cartoon art drawn with cairo, voices from the open Kokoro model,
+rendered with ffmpeg. Scheduled runs follow `RUNBOOK.md`. Videos waiting to be posted sit briefly on the
+`media` branch and are removed once saved elsewhere.
